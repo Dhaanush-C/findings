@@ -1,0 +1,580 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Foxfield | Rudry Road, Lisvane | Fine & Country</title>
+<link href="https://fonts.googleapis.com/css2?family=Libre+Baskerville:ital,wght@0,400;0,700;1,400&family=Lato:wght@300;400;600;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --gold: #b8962e;
+    --gold-light: #c9a94a;
+    --text: #333333;
+    --text-light: #666666;
+    --text-muted: #999999;
+    --border: #e5e5e5;
+    --bg-light: #f9f7f4;
+    --bg-cream: #f4f1ec;
+    --btn-gold: #b8962e;
+    --btn-hover: #9e7e24;
+  }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body { font-family: 'Lato', sans-serif; background: #fff; color: var(--text); font-size: 14px; line-height: 1.6; }
+
+  /* UTILITY BAR */
+  .utility-bar { background: #f5f5f5; border-bottom: 1px solid #e8e8e8; padding: 7px 40px; display: flex; align-items: center; justify-content: flex-end; gap: 24px; font-size: 11px; color: #888; letter-spacing: 0.5px; }
+  .utility-bar a { color: #888; text-decoration: none; }
+  .utility-bar a:hover { color: var(--gold); }
+
+  /* HEADER */
+  .main-header { padding: 16px 40px; border-bottom: 1px solid var(--border); display: flex; align-items: center; justify-content: space-between; }
+  .fc-logo { font-family: 'Libre Baskerville', serif; font-size: 13px; font-weight: 400; letter-spacing: 2px; color: var(--text); text-transform: uppercase; display: flex; align-items: center; gap: 8px; }
+  .fc-logo-f { font-size: 20px; font-weight: 700; font-style: italic; color: var(--text); }
+  .main-nav { display: flex; align-items: center; gap: 28px; }
+  .main-nav a { font-size: 11px; font-weight: 700; letter-spacing: 1.5px; text-transform: uppercase; color: var(--text); text-decoration: none; }
+  .main-nav a:hover { color: var(--gold); }
+  .btn-val-nav { background: transparent; border: 1px solid var(--gold); color: var(--gold); font-size: 10px; font-weight: 700; letter-spacing: 1.5px; text-transform: uppercase; padding: 9px 16px; text-decoration: none; }
+  .btn-val-nav:hover { background: var(--gold); color: #fff; }
+
+  /* BACK */
+  .back-bar { padding: 11px 40px; border-bottom: 1px solid var(--border); }
+  .back-bar a { font-size: 12px; color: var(--text-light); text-decoration: none; display: inline-flex; align-items: center; gap: 5px; }
+  .back-bar a::before { content: '‹'; font-size: 15px; }
+  .back-bar a:hover { color: var(--gold); }
+
+  /* HERO */
+  .hero { display: grid; grid-template-columns: 1fr 1fr; height: 320px; }
+  .hero-pane { position: relative; display: flex; align-items: center; justify-content: center; flex-direction: column; gap: 8px; }
+  .hero-pane.left { background: linear-gradient(145deg, #3d4f3a, #2a3a28); }
+  .hero-pane.right { background: linear-gradient(145deg, #4a5f46, #374d33); border-left: 2px solid rgba(255,255,255,0.08); }
+  .hero-icon { font-size: 44px; opacity: 0.35; }
+  .hero-caption { font-size: 10px; letter-spacing: 3px; text-transform: uppercase; color: rgba(255,255,255,0.35); }
+  .photo-count { position: absolute; bottom: 14px; right: 16px; background: rgba(0,0,0,0.5); color: #fff; font-size: 11px; font-weight: 600; padding: 5px 10px; display: flex; align-items: center; gap: 5px; }
+
+  /* TABS */
+  .prop-tabs { border-bottom: 1px solid var(--border); padding: 0 40px; display: flex; align-items: center; background: #fff; }
+  .tab { font-size: 11px; font-weight: 700; letter-spacing: 1.5px; text-transform: uppercase; color: var(--text-light); padding: 15px 18px; border-bottom: 2px solid transparent; text-decoration: none; cursor: pointer; }
+  .tab:hover { color: var(--text); }
+  .tab.active { color: var(--text); border-bottom-color: var(--text); }
+  .tab-spacer { flex: 1; }
+  .tab-actions { display: flex; gap: 18px; }
+  .tab-action { font-size: 11px; font-weight: 600; letter-spacing: 1px; text-transform: uppercase; color: var(--text-muted); text-decoration: none; padding: 15px 0; }
+  .tab-action:hover { color: var(--gold); }
+
+  /* TWO-COL LAYOUT */
+  .wrap { max-width: 1180px; margin: 0 auto; padding: 0 40px; display: grid; grid-template-columns: 1fr 300px; gap: 44px; align-items: start; }
+
+  /* LEFT */
+  .left { min-width: 0; }
+
+  /* Title block */
+  .title-block { padding: 28px 0 22px; border-bottom: 1px solid var(--border); }
+  .title-block h1 { font-size: 21px; font-weight: 400; color: var(--text); line-height: 1.3; margin-bottom: 8px; }
+  .price { color: var(--gold); font-size: 17px; font-weight: 700; margin-bottom: 2px; }
+  .price-usd { font-size: 12px; color: var(--text-muted); margin-bottom: 10px; }
+  .prop-addr { font-size: 13px; color: var(--text-light); margin-bottom: 14px; }
+  .icons-row { display: flex; gap: 22px; margin-bottom: 12px; }
+  .p-icon { font-size: 12px; color: var(--text-light); display: flex; align-items: center; gap: 5px; }
+  .p-icon-s { font-size: 15px; }
+  .prop-ref { font-size: 11px; color: var(--text-muted); }
+
+  /* Thumbs */
+  .thumbs { display: flex; gap: 5px; padding: 14px 0; border-bottom: 1px solid var(--border); flex-wrap: wrap; }
+  .thumb { width: 70px; height: 52px; border: 1px solid var(--border); background: var(--bg-cream); display: flex; align-items: center; justify-content: center; font-size: 17px; cursor: pointer; flex-shrink: 0; }
+  .thumb:hover { border-color: var(--gold); }
+  .thumb-more { font-size: 11px; font-weight: 700; color: var(--text); background: #f0ede6; }
+  .thumb-fp { font-size: 9px; font-weight: 700; color: var(--text-muted); background: #f0ede6; text-align: center; padding: 4px; letter-spacing: 0.5px; line-height: 1.3; }
+
+  /* Section */
+  .sec { padding: 26px 0; border-bottom: 1px solid var(--border); }
+  .sec:last-child { border-bottom: none; }
+  .sec-title { font-size: 10px; font-weight: 700; letter-spacing: 2px; text-transform: uppercase; color: var(--text-muted); margin-bottom: 16px; }
+
+  /* Snapshot grid */
+  .snap-grid { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 0; border: 1px solid var(--border); }
+  .snap-cell { padding: 13px 15px; border-right: 1px solid var(--border); border-bottom: 1px solid var(--border); }
+  .snap-cell:nth-child(3n) { border-right: none; }
+  .snap-cell:nth-last-child(-n+3) { border-bottom: none; }
+  .snap-k { font-size: 10px; font-weight: 700; letter-spacing: 0.8px; text-transform: uppercase; color: var(--text-muted); margin-bottom: 3px; }
+  .snap-v { font-size: 13px; font-weight: 600; color: var(--text); line-height: 1.3; }
+  .snap-v.gold { color: var(--gold); }
+
+  /* Description */
+  .desc p { font-size: 14px; line-height: 1.85; color: var(--text-light); margin-bottom: 13px; }
+  .desc p:first-child { color: var(--text); }
+  .desc p:last-child { margin-bottom: 0; }
+
+  /* Feature list */
+  .feat-list { list-style: none; }
+  .feat-list li { font-size: 13px; color: var(--text-light); padding: 7px 0; border-bottom: 1px solid var(--border); display: flex; align-items: flex-start; gap: 10px; line-height: 1.4; }
+  .feat-list li:last-child { border-bottom: none; }
+  .feat-list li::before { content: ''; width: 5px; height: 5px; background: var(--gold); border-radius: 50%; flex-shrink: 0; margin-top: 6px; }
+
+  /* Facts row */
+  .facts { display: flex; gap: 44px; padding: 18px 0; border-bottom: 1px solid var(--border); flex-wrap: wrap; }
+  .fact-lbl { font-size: 10px; font-weight: 700; letter-spacing: 1px; text-transform: uppercase; color: var(--text-muted); margin-bottom: 3px; }
+  .fact-v { font-size: 14px; color: var(--text); }
+
+  /* Floor grid */
+  .floor-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+  .f-card { border: 1px solid var(--border); }
+  .f-head { background: var(--bg-cream); border-bottom: 1px solid var(--border); padding: 9px 13px; font-size: 10px; font-weight: 700; letter-spacing: 1.5px; text-transform: uppercase; color: var(--text-muted); display: flex; align-items: center; gap: 8px; }
+  .f-head::before { content: ''; width: 3px; height: 11px; background: var(--gold); }
+  .f-body { padding: 8px 13px; }
+  .f-room { font-size: 12px; color: var(--text-light); padding: 5px 0; border-bottom: 1px solid #f0f0f0; display: flex; gap: 7px; line-height: 1.3; }
+  .f-room:last-child { border-bottom: none; }
+  .f-room::before { content: '–'; color: var(--gold); flex-shrink: 0; font-size: 11px; }
+
+  /* Map */
+  .map-box { border: 1px solid var(--border); }
+  .map-vis { background: linear-gradient(145deg, #e4ede0, #d4e4cf); height: 230px; display: flex; align-items: center; justify-content: center; flex-direction: column; gap: 7px; position: relative; }
+  .map-vis::before { content: ''; position: absolute; inset: 0; background: repeating-linear-gradient(0deg, transparent, transparent 26px, rgba(0,0,0,0.035) 26px, rgba(0,0,0,0.035) 27px), repeating-linear-gradient(90deg, transparent, transparent 26px, rgba(0,0,0,0.035) 26px, rgba(0,0,0,0.035) 27px); }
+  .map-pin { font-size: 28px; position: relative; z-index: 1; }
+  .map-name { font-family: 'Libre Baskerville', serif; font-size: 14px; color: #2a3a28; position: relative; z-index: 1; }
+  .map-sub { font-size: 10px; letter-spacing: 2px; text-transform: uppercase; color: #5a6a58; position: relative; z-index: 1; }
+  .map-tabs-row { border-top: 1px solid var(--border); display: flex; background: #fff; overflow-x: auto; }
+  .m-tab { font-size: 11px; font-weight: 600; color: var(--text-muted); padding: 9px 13px; border-right: 1px solid var(--border); white-space: nowrap; cursor: pointer; flex-shrink: 0; }
+  .m-tab:hover { color: var(--gold); }
+  .m-tab.active { color: var(--text); border-bottom: 2px solid var(--text); }
+  .nearby { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 14px; }
+  .nb-item { border: 1px solid var(--border); padding: 11px 13px; display: flex; align-items: center; gap: 9px; }
+  .nb-dot { width: 7px; height: 7px; border-radius: 50%; background: #e05c5c; flex-shrink: 0; }
+  .nb-dot.g { background: var(--gold); }
+  .nb-dot.gr { background: #5a8a5a; }
+  .nb-name { font-size: 12px; font-weight: 600; color: var(--text); }
+  .nb-dist { font-size: 11px; color: var(--text-muted); }
+
+  /* Market */
+  .market-row { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+  .m-card { border: 1px solid var(--border); padding: 18px; }
+  .m-card h4 { font-size: 10px; font-weight: 700; letter-spacing: 1.5px; text-transform: uppercase; color: var(--text-muted); margin-bottom: 12px; padding-bottom: 9px; border-bottom: 1px solid var(--border); }
+  .buyer-row { font-size: 12px; color: var(--text-light); padding: 7px 0; border-bottom: 1px solid #f0f0f0; display: flex; gap: 7px; line-height: 1.4; }
+  .buyer-row:last-of-type { border-bottom: none; }
+  .buyer-row::before { content: '›'; color: var(--gold); flex-shrink: 0; font-size: 13px; }
+  .demand-pill { display: inline-flex; align-items: center; gap: 6px; background: #f0faf4; border: 1px solid #b8dfc8; padding: 5px 11px; margin-top: 12px; }
+  .d-dot { width: 7px; height: 7px; background: #4caf70; border-radius: 50%; animation: blink 2s infinite; }
+  @keyframes blink { 0%,100%{opacity:1;}50%{opacity:0.3;} }
+  .d-text { font-size: 10px; font-weight: 700; letter-spacing: 1px; text-transform: uppercase; color: #2a6a44; }
+
+  /* FAQ */
+  .faq-row { border-bottom: 1px solid var(--border); padding: 16px 0; }
+  .faq-row:first-child { padding-top: 0; }
+  .faq-row:last-child { border-bottom: none; }
+  .fq-row { display: flex; gap: 12px; }
+  .fq-num { font-size: 11px; font-weight: 700; color: var(--gold); flex-shrink: 0; min-width: 20px; margin-top: 1px; }
+  .fq-q { font-size: 13px; font-weight: 700; color: var(--text); margin-bottom: 5px; line-height: 1.4; }
+  .fq-a { font-size: 13px; color: var(--text-light); line-height: 1.6; }
+
+  /* RIGHT SIDEBAR */
+  .right { padding-top: 28px; }
+  .agent-card { border: 1px solid var(--border); margin-bottom: 18px; }
+  .ac-head { padding: 14px 16px; border-bottom: 1px solid var(--border); }
+  .ac-head p { font-size: 13px; font-weight: 700; color: var(--text); margin-bottom: 2px; }
+  .ac-head span { font-size: 11px; color: var(--text-muted); }
+  .ac-body { padding: 13px 16px; }
+  .btn-book { display: block; background: var(--btn-gold); color: #fff; text-align: center; padding: 13px; font-size: 11px; font-weight: 700; letter-spacing: 1.5px; text-transform: uppercase; text-decoration: none; margin-bottom: 7px; border: none; cursor: pointer; width: 100%; }
+  .btn-book:hover { background: var(--btn-hover); }
+  .btn-call { display: flex; align-items: center; justify-content: center; gap: 7px; background: #fff; color: var(--text); border: 1px solid var(--border); padding: 11px; font-size: 11px; font-weight: 700; letter-spacing: 1px; text-transform: uppercase; text-decoration: none; margin-bottom: 7px; cursor: pointer; width: 100%; }
+  .btn-call:hover { border-color: var(--gold); color: var(--gold); }
+  .btn-cb { display: flex; align-items: center; justify-content: center; gap: 7px; background: #fff; color: var(--text-muted); border: 1px solid var(--border); padding: 10px; font-size: 10px; font-weight: 600; letter-spacing: 1px; text-transform: uppercase; text-decoration: none; cursor: pointer; width: 100%; }
+  .btn-cb:hover { border-color: var(--gold); color: var(--gold); }
+
+  /* Sidebar snapshot */
+  .sb-snap { border: 1px solid var(--border); margin-bottom: 18px; }
+  .sb-head { padding: 10px 14px; background: var(--bg-cream); border-bottom: 1px solid var(--border); font-size: 10px; font-weight: 700; letter-spacing: 1.5px; text-transform: uppercase; color: var(--text-muted); }
+  .sb-row { display: flex; justify-content: space-between; align-items: center; padding: 10px 14px; border-bottom: 1px solid #f0f0f0; font-size: 12px; }
+  .sb-row:last-child { border-bottom: none; }
+  .sb-k { color: var(--text-muted); }
+  .sb-v { font-weight: 600; color: var(--text); text-align: right; }
+  .sb-v.gold { color: var(--gold); }
+  .sb-v.avail { color: #2a6a44; }
+
+  /* Calc stubs */
+  .calc-stub { border: 1px solid var(--border); margin-bottom: 7px; }
+  .cs-head { padding: 13px 16px; display: flex; align-items: center; justify-content: space-between; cursor: pointer; font-size: 12px; font-weight: 600; color: var(--text); }
+  .cs-head:hover { color: var(--gold); }
+  .cs-icon { color: var(--text-muted); }
+
+  /* VALUATION BAND */
+  .val-band { background: var(--bg-cream); border-top: 1px solid var(--border); border-bottom: 1px solid var(--border); padding: 26px 40px; display: flex; align-items: center; justify-content: space-between; gap: 20px; margin-top: 0; }
+  .val-band p { font-size: 13px; color: var(--text-light); }
+  .btn-val { background: var(--btn-gold); color: #fff; padding: 13px 22px; font-size: 10px; font-weight: 700; letter-spacing: 2px; text-transform: uppercase; text-decoration: none; border: none; cursor: pointer; white-space: nowrap; flex-shrink: 0; }
+  .btn-val:hover { background: var(--btn-hover); }
+
+  /* FOOTER */
+  .footer { background: #2c2c2c; padding: 40px 40px 24px; }
+  .foot-grid { display: grid; grid-template-columns: 1fr 1fr 1fr 1fr; gap: 28px; margin-bottom: 28px; }
+  .foot-col h4 { font-size: 12px; font-weight: 700; color: #fff; margin-bottom: 12px; }
+  .foot-col address { font-size: 12px; line-height: 1.7; font-style: normal; color: rgba(255,255,255,0.6); }
+  .foot-col a { display: block; font-size: 12px; color: rgba(255,255,255,0.55); text-decoration: none; margin-bottom: 5px; }
+  .foot-col a:hover { color: var(--gold); }
+  .foot-col a.hi { color: var(--gold-light); }
+  .foot-btm { border-top: 1px solid rgba(255,255,255,0.1); padding-top: 16px; display: flex; justify-content: space-between; align-items: center; }
+  .foot-btm p { font-size: 11px; color: rgba(255,255,255,0.3); }
+  .foot-links { display: flex; gap: 16px; }
+  .foot-links a { font-size: 11px; color: rgba(255,255,255,0.3); text-decoration: none; }
+  .foot-links a:hover { color: var(--gold); }
+
+  @media (max-width: 860px) {
+    .wrap { grid-template-columns: 1fr; }
+    .right { padding-top: 0; }
+    .hero { grid-template-columns: 1fr; height: 200px; }
+    .hero-pane.right { display: none; }
+    .snap-grid { grid-template-columns: 1fr 1fr; }
+    .floor-grid, .market-row, .nearby { grid-template-columns: 1fr; }
+    .foot-grid { grid-template-columns: 1fr 1fr; }
+    .val-band { flex-direction: column; align-items: flex-start; }
+  }
+</style>
+</head>
+<body>
+
+<!-- UTILITY BAR -->
+<div class="utility-bar">
+  <span>UK ▾</span>
+  <a href="#">🔍 Site Search</a>
+  <a href="#">MyF&C</a>
+  <a href="#">Visit Fine &amp; Country UK</a>
+</div>
+
+<!-- HEADER -->
+<header class="main-header">
+  <div class="fc-logo">
+    <span class="fc-logo-f">𝔽</span>&nbsp;FINE &amp; COUNTRY
+  </div>
+  <nav class="main-nav">
+    <a href="#">Home</a>
+    <a href="#">Properties for Sale</a>
+    <a href="#">Contact</a>
+    <a href="#" class="btn-val-nav">Value My Property</a>
+  </nav>
+</header>
+
+<!-- BACK -->
+<div class="back-bar"><a href="#">Back to Search Results</a></div>
+
+<!-- HERO IMAGES -->
+<div class="hero">
+  <div class="hero-pane left">
+    <div class="hero-icon">🏛</div>
+    <div class="hero-caption">Foxfield — Front Elevation</div>
+  </div>
+  <div class="hero-pane right">
+    <div class="hero-icon">🌿</div>
+    <div class="hero-caption">Aerial View — 24 Acre Grounds</div>
+    <div class="photo-count">⊞ / 65</div>
+  </div>
+</div>
+
+<!-- TABS -->
+<div class="prop-tabs">
+  <a class="tab active" href="#description">Description</a>
+  <a class="tab" href="#">Printable Details</a>
+  <a class="tab" href="#">Gallery</a>
+  <a class="tab" href="#">Video</a>
+  <a class="tab" href="#">Floorplan</a>
+  <a class="tab" href="#map">Map</a>
+  <div class="tab-spacer"></div>
+  <div class="tab-actions">
+    <a class="tab-action" href="#">♡ Save Property</a>
+    <a class="tab-action" href="#">↗ Share</a>
+  </div>
+</div>
+
+<!-- MAIN CONTENT -->
+<div class="wrap" id="description">
+
+  <!-- LEFT COLUMN -->
+  <div class="left">
+
+    <!-- TITLE -->
+    <div class="title-block">
+      <h1>Detached House for sale with 7 bedrooms,<br>Rudry Road, Lisvane</h1>
+      <div class="price">Offers Over £8,000,000</div>
+      <div class="price-usd">0.7482 $10,692,328</div>
+      <div class="prop-addr">Rudry Road, Lisvane, CF14</div>
+      <div class="icons-row">
+        <div class="p-icon"><span class="p-icon-s">🛏</span> 7</div>
+        <div class="p-icon"><span class="p-icon-s">🛁</span> 11</div>
+        <div class="p-icon"><span class="p-icon-s">🚗</span> 5</div>
+      </div>
+      <div class="prop-ref">Ref: a103daa5-7cc2-4d1e-b90d-b3da97b2bea9</div>
+    </div>
+
+    <!-- THUMBNAILS -->
+    <div class="thumbs">
+      <div class="thumb">🏛</div>
+      <div class="thumb">🌿</div>
+      <div class="thumb">🛋</div>
+      <div class="thumb">🍽</div>
+      <div class="thumb">🛁</div>
+      <div class="thumb">🎾</div>
+      <div class="thumb">🌳</div>
+      <div class="thumb">🏊</div>
+      <div class="thumb thumb-more">+ 54</div>
+      <div class="thumb thumb-fp">Floor<br>Plan</div>
+    </div>
+
+    <!-- QUICK SNAPSHOT -->
+    <div class="sec">
+      <div class="sec-title">Quick Property Snapshot</div>
+      <div class="snap-grid">
+        <div class="snap-cell"><div class="snap-k">Property Type</div><div class="snap-v">Detached House</div></div>
+        <div class="snap-cell"><div class="snap-k">Bedrooms</div><div class="snap-v">7 (all en-suite)</div></div>
+        <div class="snap-cell"><div class="snap-k">Bathrooms</div><div class="snap-v">11</div></div>
+        <div class="snap-cell"><div class="snap-k">Guide Price</div><div class="snap-v gold">Offers Over £8,000,000</div></div>
+        <div class="snap-cell"><div class="snap-k">Tenure</div><div class="snap-v">Freehold</div></div>
+        <div class="snap-cell"><div class="snap-k">Total Floor Area</div><div class="snap-v">24,190 sq ft / 2,247 sqm</div></div>
+        <div class="snap-cell"><div class="snap-k">EPC Rating</div><div class="snap-v">C</div></div>
+        <div class="snap-cell"><div class="snap-k">Council Tax Band</div><div class="snap-v">Band I</div></div>
+        <div class="snap-cell"><div class="snap-k">Availability</div><div class="snap-v" style="color:#2a6a44;font-weight:700;">Available</div></div>
+        <div class="snap-cell"><div class="snap-k">Year Built</div><div class="snap-v">1999 (Resale)</div></div>
+        <div class="snap-cell"><div class="snap-k">Grounds</div><div class="snap-v">c. 24 Acres (gated)</div></div>
+        <div class="snap-cell"><div class="snap-k">Garage</div><div class="snap-v">Undercroft Valet Style</div></div>
+      </div>
+    </div>
+
+    <!-- DESCRIPTION -->
+    <div class="sec">
+      <div class="sec-title">Property Description</div>
+      <div class="desc">
+        <p>Fine &amp; Country Cardiff is proud to present Foxfield, an extraordinary gated residence set within approximately 24 acres of private grounds in the highly sought-after suburb of Lisvane. Built in 1999 with exceptional craftsmanship and attention to detail, the property combines timeless architectural elegance with modern comforts, creating an impressive family home designed for both luxurious living and entertaining.</p>
+        <p>The grand entrance hall immediately showcases the home's scale and character, featuring a handcrafted American white oak staircase spanning three floors and enhanced by natural light from above. The main reception areas include a large drawing room that connects to the formal dining room through double doors, creating an ideal setting for hosting drinks receptions, celebrations, and formal dinners.</p>
+        <p>At the heart of the home is the spacious kitchen and breakfast room, which flows into an informal sitting area designed for everyday family life. The property offers seven generously sized bedrooms, each with its own en-suite bathroom, alongside two dedicated home offices that support modern work-from-home lifestyles.</p>
+        <p>The upper level of the house provides a large recreational space complete with a bar and seating area, making it an ideal venue for entertaining guests. A separate room on this floor is currently used as a yoga studio, providing additional flexibility for wellness, leisure, or hobbies.</p>
+        <p>Outside, Foxfield continues to impress with its expansive grounds featuring three picturesque ponds, manicured lawns, mature landscaping, and a private tennis court. A sweeping driveway leads to an undercroft valet-style garage that provides secure storage for multiple vehicles. The estate's extensive acreage also offers potential for equestrian use, outdoor recreation, or simply enjoying the privacy and tranquillity of the surrounding natural landscape.</p>
+      </div>
+    </div>
+
+    <!-- KEY FEATURES -->
+    <div class="sec">
+      <div class="sec-title">Key Property Features</div>
+      <ul class="feat-list">
+        <li>Seven bedrooms each with a dedicated en-suite bathroom</li>
+        <li>Two dedicated home offices supporting modern work-from-home lifestyles</li>
+        <li>24 acres of private gated grounds with sweeping driveway</li>
+        <li>Three picturesque ponds and mature landscaped gardens</li>
+        <li>Private all-weather tennis court</li>
+        <li>Large drawing room and formal dining room with double-door connection</li>
+        <li>Orangery and spacious kitchen with informal breakfast area</li>
+        <li>Large recreational space with bar and seating area on upper floor</li>
+        <li>Yoga studio / flexible wellness and leisure space</li>
+        <li>Undercroft valet-style car garage for multiple vehicles</li>
+        <li>Passenger lift servicing all four floors</li>
+        <li>Prime Lisvane location close to excellent schools and city transport links</li>
+      </ul>
+    </div>
+
+    <!-- FACTS ROW -->
+    <div class="facts">
+      <div><div class="fact-lbl">Council Tax Band</div><div class="fact-v">I</div></div>
+      <div><div class="fact-lbl">Tenure</div><div class="fact-v">Freehold</div></div>
+      <div><div class="fact-lbl">EPC Rating</div><div class="fact-v">C</div></div>
+      <div><div class="fact-lbl">New Build / Resale</div><div class="fact-v">Built 1999 (Resale)</div></div>
+    </div>
+
+    <!-- PROPERTY LAYOUT -->
+    <div class="sec">
+      <div class="sec-title">Property Layout</div>
+      <div class="floor-grid">
+        <div class="f-card">
+          <div class="f-head">Basement</div>
+          <div class="f-body">
+            <div class="f-room">Large Undercroft Valet Garage</div>
+            <div class="f-room">Cellar / Storage Areas</div>
+            <div class="f-room">Plant / Utility Areas</div>
+          </div>
+        </div>
+        <div class="f-card">
+          <div class="f-head">Ground Floor</div>
+          <div class="f-body">
+            <div class="f-room">Grand Entrance Hall</div>
+            <div class="f-room">Drawing Room</div>
+            <div class="f-room">Dining Room</div>
+            <div class="f-room">Kitchen &amp; Breakfast Room</div>
+            <div class="f-room">Informal Sitting Area</div>
+            <div class="f-room">Orangery</div>
+            <div class="f-room">Home Office × 2</div>
+            <div class="f-room">Additional Reception Areas</div>
+            <div class="f-room">Lift Access</div>
+          </div>
+        </div>
+        <div class="f-card">
+          <div class="f-head">First Floor</div>
+          <div class="f-body">
+            <div class="f-room">Landing</div>
+            <div class="f-room">Multiple Bedroom Suites</div>
+            <div class="f-room">En-suite Bathrooms</div>
+          </div>
+        </div>
+        <div class="f-card">
+          <div class="f-head">Second Floor</div>
+          <div class="f-body">
+            <div class="f-room">Large Recreational Space</div>
+            <div class="f-room">Bar &amp; Seating Area</div>
+            <div class="f-room">Yoga Studio / Studio Room</div>
+            <div class="f-room">Additional Bedroom Suites</div>
+            <div class="f-room">En-suite Bathrooms</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- MAP -->
+    <div class="sec" id="map">
+      <div class="sec-title">Location</div>
+      <div class="map-box">
+        <div class="map-vis">
+          <div class="map-pin">📍</div>
+          <div class="map-name">Rudry Road, Lisvane</div>
+          <div class="map-sub">Cardiff, CF14</div>
+        </div>
+        <div class="map-tabs-row">
+          <div class="m-tab active">Transport</div>
+          <div class="m-tab">Schools</div>
+          <div class="m-tab">Food &amp; Drink</div>
+          <div class="m-tab">Amenities</div>
+          <div class="m-tab">Broadband</div>
+          <div class="m-tab">Mobile</div>
+        </div>
+      </div>
+      <div class="nearby">
+        <div class="nb-item"><div class="nb-dot"></div><div><div class="nb-name">Lisvane &amp; Thornhill Station</div><div class="nb-dist">National Rail</div></div></div>
+        <div class="nb-item"><div class="nb-dot"></div><div><div class="nb-name">Corpus Christi High School</div><div class="nb-dist">Secondary School</div></div></div>
+        <div class="nb-item"><div class="nb-dot g"></div><div><div class="nb-name">Llanishen</div><div class="nb-dist">Suburban area · Cardiff</div></div></div>
+        <div class="nb-item"><div class="nb-dot gr"></div><div><div class="nb-name">Caerphilly</div><div class="nb-dist">Town · 3.5 mi approx.</div></div></div>
+      </div>
+    </div>
+
+    <!-- LOCATION INFO -->
+    <div class="sec">
+      <div class="sec-title">Location Information</div>
+      <div class="desc">
+        <p>Lisvane is widely regarded as one of the most prestigious residential areas in Cardiff, known for its spacious homes, green surroundings, and strong reputation for high-quality schooling. Properties in this area are often sought after by families and professionals looking for privacy and space while still benefiting from access to Cardiff's business, cultural, and transport hubs. Large estates with extensive land are particularly rare, making properties such as Foxfield highly distinctive within the local market.</p>
+      </div>
+    </div>
+
+    <!-- MARKET INSIGHTS -->
+    <div class="sec">
+      <div class="sec-title">Property Market Insights</div>
+      <div class="market-row">
+        <div class="m-card">
+          <h4>Typical Buyers</h4>
+          <div class="buyer-row">High-net-worth families seeking luxury private estates</div>
+          <div class="buyer-row">Buyers seeking gated residences with extensive grounds</div>
+          <div class="buyer-row">Buyers wanting countryside living close to Cardiff</div>
+          <div class="demand-pill"><div class="d-dot"></div><span class="d-text">High Local Demand</span></div>
+        </div>
+        <div class="m-card">
+          <h4>Market Overview</h4>
+          <div class="desc">
+            <p style="font-size:13px;margin-bottom:0;">Lisvane commands a premium within the Cardiff market, attracting buyers who value space, privacy, and prestige. The suburb's combination of outstanding schools, green space, and proximity to the city centre creates sustained demand for quality homes. Large private estates of Foxfield's calibre are exceptionally rare, positioning this property as a genuinely unique opportunity within the Welsh luxury market.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- FAQs -->
+    <div class="sec">
+      <div class="sec-title">Frequently Asked Questions</div>
+      <div class="faq-row"><div class="fq-row"><div class="fq-num">01</div><div><div class="fq-q">What type of buyer would this property suit best?</div><div class="fq-a">This property would suit buyers seeking a luxury private estate with extensive grounds and high-end living space close to Cardiff.</div></div></div></div>
+      <div class="faq-row"><div class="fq-row"><div class="fq-num">02</div><div><div class="fq-q">How large is the property estate?</div><div class="fq-a">The property sits within approximately 24 acres of private gated grounds.</div></div></div></div>
+      <div class="faq-row"><div class="fq-row"><div class="fq-num">03</div><div><div class="fq-q">How many bedrooms does the property have?</div><div class="fq-a">The house includes seven bedrooms, each with its own en-suite bathroom.</div></div></div></div>
+      <div class="faq-row"><div class="fq-row"><div class="fq-num">04</div><div><div class="fq-q">Does the property have space for working from home?</div><div class="fq-a">Yes, the property includes two dedicated home offices on the ground floor.</div></div></div></div>
+      <div class="faq-row"><div class="fq-row"><div class="fq-num">05</div><div><div class="fq-q">Are there facilities for recreation or entertaining?</div><div class="fq-a">Yes, the house features large reception rooms, a recreational space with a bar, a yoga studio, and a private tennis court.</div></div></div></div>
+      <div class="faq-row"><div class="fq-row"><div class="fq-num">06</div><div><div class="fq-q">Is parking available on the property?</div><div class="fq-a">Yes, the property includes a large undercroft valet-style garage with space for multiple vehicles.</div></div></div></div>
+      <div class="faq-row"><div class="fq-row"><div class="fq-num">07</div><div><div class="fq-q">What outdoor features does the estate include?</div><div class="fq-a">The grounds include three ponds, landscaped gardens, manicured lawns, and a private tennis court, with equestrian potential.</div></div></div></div>
+      <div class="faq-row"><div class="fq-row"><div class="fq-num">08</div><div><div class="fq-q">How well connected is the location?</div><div class="fq-a">Lisvane provides convenient access to Cardiff city centre and strong links to surrounding areas via road and rail.</div></div></div></div>
+      <div class="faq-row"><div class="fq-row"><div class="fq-num">09</div><div><div class="fq-q">Are there good schools nearby?</div><div class="fq-a">Yes, the Lisvane area is well-regarded for its excellent local schools, a key attraction for families.</div></div></div></div>
+      <div class="faq-row"><div class="fq-row"><div class="fq-num">10</div><div><div class="fq-q">Could the land support outdoor or equestrian activities?</div><div class="fq-a">The expansive grounds provide excellent potential for equestrian pursuits, leisure, and outdoor recreation.</div></div></div></div>
+    </div>
+
+  </div><!-- /left -->
+
+  <!-- RIGHT SIDEBAR -->
+  <div class="right">
+
+    <div class="agent-card">
+      <div class="ac-head">
+        <p>Fine &amp; Country Cardiff and Newport</p>
+        <span>Sophia House, 28 Cathedral Road, Cardiff</span>
+      </div>
+      <div class="ac-body">
+        <a href="#" class="btn-book">📅 &nbsp;Book a Viewing</a>
+        <a href="tel:+442921690690" class="btn-call">📞 &nbsp;Call +44 29 2169 0690</a>
+        <a href="#" class="btn-cb">↩ &nbsp;Request a Call Back</a>
+      </div>
+    </div>
+
+    <div class="sb-snap">
+      <div class="sb-head">At a Glance</div>
+      <div class="sb-row"><span class="sb-k">Price</span><span class="sb-v gold">O/O £8,000,000</span></div>
+      <div class="sb-row"><span class="sb-k">Bedrooms</span><span class="sb-v">7</span></div>
+      <div class="sb-row"><span class="sb-k">Bathrooms</span><span class="sb-v">11</span></div>
+      <div class="sb-row"><span class="sb-k">Floor Area</span><span class="sb-v">24,190 sq ft</span></div>
+      <div class="sb-row"><span class="sb-k">Grounds</span><span class="sb-v">c. 24 Acres</span></div>
+      <div class="sb-row"><span class="sb-k">Tenure</span><span class="sb-v">Freehold</span></div>
+      <div class="sb-row"><span class="sb-k">Council Tax</span><span class="sb-v">Band I</span></div>
+      <div class="sb-row"><span class="sb-k">EPC</span><span class="sb-v">C</span></div>
+      <div class="sb-row"><span class="sb-k">Year Built</span><span class="sb-v">1999</span></div>
+      <div class="sb-row"><span class="sb-k">Status</span><span class="sb-v avail">Available</span></div>
+    </div>
+
+    <div class="calc-stub">
+      <div class="cs-head"><span>≡ &nbsp;Mortgage Calculator</span><span class="cs-icon">∨</span></div>
+    </div>
+    <div class="calc-stub">
+      <div class="cs-head"><span>≡ &nbsp;Stamp Duty Calculator</span><span class="cs-icon">∨</span></div>
+    </div>
+
+  </div><!-- /right -->
+
+</div><!-- /wrap -->
+
+<!-- VALUATION BAND -->
+<div class="val-band">
+  <p>Has your property's value increased? To find out how much your property is worth</p>
+  <a href="#" class="btn-val">Book a Property Valuation</a>
+</div>
+
+<!-- FOOTER -->
+<footer class="footer">
+  <div class="foot-grid">
+    <div class="foot-col">
+      <h4>Fine &amp; Country Cardiff and Newport</h4>
+      <address>Sophia House<br>28 Cathedral Road<br>Pontcanna<br>Cardiff, CF11 9LJ<br>South Glamorgan, GB</address>
+    </div>
+    <div class="foot-col">
+      <h4>Contact Details</h4>
+      <a href="tel:+442921690690" class="hi">Sales: +44 29 2169 0690</a>
+      <a href="#" class="hi">cardiff@fineandcountry.com</a>
+    </div>
+    <div class="foot-col">
+      <h4>Browse Properties</h4>
+      <a href="#">Property for sale in Cardiff</a>
+      <a href="#">Flats for sale in Cardiff</a>
+      <a href="#">Houses for sale in Cardiff</a>
+      <a href="#">4 bedroom property for sale</a>
+      <a href="#">5 bedroom property for sale</a>
+    </div>
+    <div class="foot-col">
+      <h4>Fine &amp; Country UK</h4>
+      <a href="#">Why Fine &amp; Country</a>
+      <a href="#">Value My Property</a>
+      <a href="#">Our Offices</a>
+      <a href="#">Blog &amp; Guides</a>
+      <a href="#">Join Us</a>
+    </div>
+  </div>
+  <div class="foot-btm">
+    <p>© Fine &amp; Country 2026. All rights reserved. GPEA Limited.</p>
+    <div class="foot-links">
+      <a href="#">Privacy Policy</a>
+      <a href="#">Cookie Policy</a>
+      <a href="#">Members Login</a>
+    </div>
+  </div>
+</footer>
+
+</body>
+</html>
